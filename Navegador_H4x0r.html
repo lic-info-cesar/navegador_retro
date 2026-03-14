@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>h4x0r://browser v4.0.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════════════ */
+/* VARIABLES DE TEMA - VERDE HACKER (DEFAULT)                            */
+/* ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --black:   #000000;
+  --bg:      #0a0a0a;
+  --bg2:     #0d1100;
+  --green:   #00ff41;
+  --green2:  #00cc33;
+  --green3:  #008f11;
+  --green4:  #004d00;
+  --dim:     #003300;
+  --amber:   #ffb000;
+  --red:     #ff0000;
+  --cyan:    #00ffff;
+  --white:   #ccffcc;
+  --text:    #00ff41;
+  --text2:   #00aa2a;
+  --text3:   #007700;
+  --mono:    'Share Tech Mono', monospace;
+  --vt:      'VT323', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+  --glow:    0 0 8px var(--green), 0 0 20px rgba(0,255,65,0.3);
+  --glow2:   0 0 4px var(--green2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* TEMA LINUX TERMINAL - Colores Ubuntu Púrpura                          */
+/* ══════════════════════════════════════════════════════════════════════ */
+body.linux-theme {
+  --black:   #3d1b5c;
+  --bg:      #4d2566;
+  --bg2:     #5a2f73;
+  --green:   #d4d505;
+  --green2:  #cfcd00;
+  --green3:  #a3a300;
+  --green4:  #7a7a00;
+  --dim:     #6a3a7f;
+  --amber:   #ffdd00;
+  --red:     #ff3333;
+  --cyan:    #5f87ff;
+  --white:   #d7d7d7;
+  --text:    #d4d505;
+  --text2:   #cfcd00;
+  --text3:   #a3a300;
+  --mono:    'Share Tech Mono', monospace;
+  --vt:      'VT323', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px);
+  --glow:    0 0 10px var(--green), 0 0 20px rgba(212,213,5,0.25);
+  --glow2:   0 0 5px var(--green2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* TEMA AMBER - Terminal Retro CRT Ámbar (años 80)                       */
+/* ══════════════════════════════════════════════════════════════════════ */
+body.amber-theme {
+  --black:   #0a0502;
+  --bg:      #150a04;
+  --bg2:     #1f0f07;
+  --green:   #ffb000;
+  --green2:  #ff9500;
+  --green3:  #cc7700;
+  --green4:  #885500;
+  --dim:     #663300;
+  --amber:   #ffb000;
+  --red:     #ff5555;
+  --cyan:    #ffcc88;
+  --white:   #ffddaa;
+  --text:    #ffb000;
+  --text2:   #ff9500;
+  --text3:   #cc7700;
+  --mono:    'Share Tech Mono', monospace;
+  --vt:      'VT323', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 4px);
+  --glow:    0 0 12px var(--green), 0 0 25px rgba(255,176,0,0.3);
+  --glow2:   0 0 6px var(--green2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* TEMA MS-DOS - Terminal Clásica Azul DOS                               */
+/* ══════════════════════════════════════════════════════════════════════ */
+body.dos-theme {
+  --black:   #000080;
+  --bg:      #000080;
+  --bg2:     #000099;
+  --green:   #00ffff;
+  --green2:  #00ee00;
+  --green3:  #00cc00;
+  --green4:  #006600;
+  --dim:     #004444;
+  --amber:   #ffff55;
+  --red:     #ff5555;
+  --cyan:    #00ffff;
+  --white:   #ffffff;
+  --text:    #00ffff;
+  --text2:   #00ee00;
+  --text3:   #00cc00;
+  --mono:    'Courier New', monospace;
+  --vt:      'Courier New', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.35) 2px, rgba(0,0,0,0.35) 4px);
+  --glow:    0 0 10px var(--green);
+  --glow2:   0 0 4px var(--green2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* TEMA COMMODORE 64 - Emulación auténtica C64 BASIC                     */
+/* ══════════════════════════════════════════════════════════════════════ */
+body.c64-theme {
+  --black:   #1d2980;
+  --bg:      #4b3a9f;
+  --bg2:     #5d4ab3;
+  --green:   #6ce0f5;
+  --green2:  #5bc9f5;
+  --green3:  #4ab0d9;
+  --green4:  #3a97bb;
+  --dim:     #2a7aa5;
+  --amber:   #ffff99;
+  --red:     #ff6666;
+  --cyan:    #6ce0f5;
+  --white:   #ccddee;
+  --text:    #6ce0f5;
+  --text2:   #5bc9f5;
+  --text3:   #4ab0d9;
+  --mono:    'Courier New', monospace;
+  --vt:      'Courier New', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.35) 2px, rgba(0,0,0,0.35) 4px);
+  --glow:    0 0 12px var(--green), 0 0 25px rgba(108,224,245,0.35);
+  --glow2:   0 0 6px var(--green2);
+}
+
+body.c64-theme::before {
+  opacity: 0.5;
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* TEMA MATRIX - Verde Matrix (años 2000)                                */
+/* ══════════════════════════════════════════════════════════════════════ */
+body.matrix-theme {
+  --black:   #000000;
+  --bg:      #000a00;
+  --bg2:     #001100;
+  --green:   #00ff00;
+  --green2:  #00dd00;
+  --green3:  #009900;
+  --green4:  #006600;
+  --dim:     #003300;
+  --amber:   #ffff00;
+  --red:     #ff0000;
+  --cyan:    #00ffff;
+  --white:   #00ff00;
+  --text:    #00ff00;
+  --text2:   #00dd00;
+  --text3:   #009900;
+  --mono:    'Share Tech Mono', monospace;
+  --vt:      'VT323', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 4px);
+  --glow:    0 0 10px var(--green), 0 0 20px rgba(0,255,0,0.4);
+  --glow2:   0 0 5px var(--green2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* TEMA APPLE II - Monochrome Verde Apple 80s                            */
+/* ══════════════════════════════════════════════════════════════════════ */
+body.apple-theme {
+  --black:   #000000;
+  --bg:      #0a0a0a;
+  --bg2:     #151515;
+  --green:   #22ff22;
+  --green2:  #11dd11;
+  --green3:  #00cc00;
+  --green4:  #009900;
+  --dim:     #006600;
+  --amber:   #22ff22;
+  --red:     #ff2222;
+  --cyan:    #00ff00;
+  --white:   #22ff22;
+  --text:    #22ff22;
+  --text2:   #11dd11;
+  --text3:   #00cc00;
+  --mono:    'Courier New', monospace;
+  --vt:      'Courier New', monospace;
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.3) 1px, rgba(0,0,0,0.3) 2px);
+  --glow:    0 0 8px var(--green), 0 0 15px rgba(34,255,34,0.3);
+  --glow2:   0 0 4px var(--green2);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 100%; height: 100vh;
+  background: var(--black);
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow: hidden;
+  cursor: default;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* CRT scanlines overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: var(--scanline);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+  transition: opacity 0.4s;
+}
+/* CRT vignette */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ── TITLEBAR ─────────────────────────────────── */
+.titlebar {
+  height: 26px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--green3);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text2);
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.titlebar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  box-shadow: var(--glow2);
+}
+.wb { width: 10px; height: 10px; border-radius: 50%; border: 1px solid; cursor: pointer; transition: filter .15s; }
+.wb:hover { filter: brightness(1.5); }
+.wb.red   { background: #ff5f57; border-color: #e0443e; }
+.wb.yellow{ background: #febc2e; border-color: #d4a012; }
+.wb.green { background: #28c840; border-color: #1aab29; }
+.title-text {
+  flex: 1; text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 2px;
+}
+.title-blink {
+  animation: blink 1s step-end infinite;
+  color: var(--green);
+}
+@keyframes blink { 50%{ opacity: 0; } }
+.sys-time { color: var(--amber); font-size: 11px; }
+
+/* Theme Selector */
+.theme-selector {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.theme-btn {
+  background: transparent;
+  border: 1px solid var(--green3);
+  color: var(--text3);
+  padding: 3px 7px;
+  font-family: var(--mono);
+  font-size: 9px;
+  cursor: pointer;
+  transition: all .3s;
+  border-radius: 1px;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.theme-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+  text-shadow: var(--glow2);
+  transform: scale(1.05);
+}
+
+.theme-btn.active {
+  background: var(--green3);
+  border-color: var(--green);
+  color: var(--black);
+  font-weight: bold;
+  box-shadow: var(--glow2);
+}
+
+/* ── TABS ─────────────────────────────────────── */
+.tabs-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--green4);
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 8px 0;
+  gap: 2px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+
+.tab {
+  height: 24px;
+  min-width: 140px; max-width: 220px;
+  background: var(--bg2);
+  border: 1px solid var(--green4);
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 8px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  transition: all .1s;
+  flex-shrink: 0;
+  position: relative;
+}
+.tab::before {
+  content: '> ';
+  color: var(--green3);
+}
+.tab:hover { color: var(--text2); border-color: var(--green3); }
+.tab.active {
+  background: var(--bg);
+  border-color: var(--green);
+  color: var(--green);
+  border-bottom: 1px solid var(--bg);
+  margin-bottom: -1px;
+  z-index: 1;
+  text-shadow: var(--glow2);
+}
+.tab.active::before { color: var(--green); }
+.tab-title { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tab-close {
+  font-size: 11px; color: var(--text3);
+  padding: 1px 3px; cursor: pointer; transition: color .1s;
+}
+.tab-close:hover { color: var(--red); }
+.tab-new {
+  height: 24px; width: 28px;
+  background: transparent;
+  border: 1px solid var(--green4);
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  color: var(--text3); font-size: 16px;
+  cursor: pointer; transition: all .1s;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-family: var(--mono);
+}
+.tab-new:hover { color: var(--green); border-color: var(--green); text-shadow: var(--glow); }
+
+/* ── ADDRESS / CMD BAR ────────────────────────── */
+.cmdbar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--green3);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.cmd-prompt {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+  text-shadow: var(--glow2);
+}
+.cmd-nav-btn {
+  background: transparent;
+  border: 1px solid var(--green4);
+  border-radius: 2px;
+  color: var(--text2);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all .1s;
+  white-space: nowrap;
+}
+.cmd-nav-btn:hover { border-color: var(--green); color: var(--green); text-shadow: var(--glow2); }
+.cmd-nav-btn:disabled { opacity: .25; cursor: default; }
+.cmd-nav-btn:disabled:hover { border-color: var(--green4); color: var(--text2); text-shadow: none; }
+
+.address-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #000;
+  border: 1px solid var(--green3);
+  border-radius: 2px;
+  padding: 0 8px;
+  height: 28px;
+  transition: border-color .15s, box-shadow .15s;
+  min-width: 0;
+  position: relative;
+}
+.address-wrap:focus-within {
+  border-color: var(--green);
+  box-shadow: var(--glow2);
+}
+.addr-proto { color: var(--green3); font-size: 12px; flex-shrink: 0; }
+.address-bar {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--green); font-family: var(--mono); font-size: 12px;
+  caret-color: var(--green);
+  min-width: 0;
+}
+.address-bar::placeholder { color: var(--green4); }
+.exec-btn {
+  background: var(--green4);
+  border: 1px solid var(--green3);
+  border-radius: 1px;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 10px;
+  cursor: pointer;
+  transition: all .1s;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+}
+.exec-btn:hover { background: var(--green3); box-shadow: var(--glow2); }
+
+/* ── BOOKMARKS BAR ────────────────────────── */
+.bm-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--green4);
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 11px;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.bm-bar::-webkit-scrollbar { display: none; }
+.bm-btn {
+  background: transparent; border: 1px solid var(--green4);
+  border-radius: 1px; padding: 2px 6px; color: var(--text3);
+  font-family: var(--mono); font-size: 10px; cursor: pointer;
+  transition: all .1s; white-space: nowrap; flex-shrink: 0;
+}
+.bm-btn:hover { border-color: var(--green); color: var(--green); text-shadow: var(--glow2); }
+
+/* ── PAGES CONTAINER ──────────────────────── */
+.pages-container {
+  flex: 1; overflow: hidden; position: relative;
+}
+.page { display: none; overflow-y: auto; height: 100%; width: 100%; position: relative; }
+.page.active { display: flex; flex-direction: column; }
+.page::-webkit-scrollbar { width: 6px; }
+.page::-webkit-scrollbar-track { background: var(--bg); }
+.page::-webkit-scrollbar-thumb { background: var(--green3); border-radius: 3px; }
+
+/* ── HOME PAGE ─────────────────────────────── */
+.home-page {
+  width: 100%; padding: 20px; color: var(--green); font-size: 12px;
+}
+
+.boot-header { margin-bottom: 20px; }
+.boot-line {
+  color: var(--green);
+  line-height: 1.6;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.boot-line .dim { color: var(--text3); }
+.boot-line .ok { color: var(--green); }
+.boot-line .inf { color: var(--cyan); }
+
+.sys-stats {
+  background: rgba(0,30,0,0.3); border: 1px solid var(--green4);
+  border-radius: 2px; padding: 12px; margin-bottom: 20px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.stat-item {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-item .lbl { color: var(--text2); font-size: 10px; letter-spacing: 1px; }
+.stat-item .val { color: var(--green); font-weight: bold; }
+.stat-bar {
+  height: 6px; background: var(--green4); border: 1px solid var(--green3);
+  border-radius: 1px; overflow: hidden;
+}
+.stat-bar-fill { height: 100%; background: var(--green); transition: width .3s; }
+
+.terminal-prompt {
+  background: rgba(0,20,0,0.4); border: 1px solid var(--green3);
+  border-radius: 2px; padding: 10px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 4px;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.tp-user { color: var(--green); }
+.tp-sep { color: var(--text3); }
+.tp-path { color: var(--cyan); }
+.tp-sym { color: var(--green); }
+.tp-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--green); font-family: var(--mono); font-size: 12px;
+  caret-color: var(--green);
+}
+
+.section-header {
+  color: var(--cyan); font-size: 11px; letter-spacing: 2px;
+  margin-bottom: 10px; margin-top: 15px;
+}
+
+.link-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.lnk {
+  background: rgba(0,30,0,0.3); border: 1px solid var(--green4);
+  border-radius: 2px; padding: 10px; cursor: pointer;
+  transition: all .2s; display: flex; gap: 8px;
+}
+.lnk:hover {
+  border-color: var(--green); background: rgba(0,50,0,0.4);
+  box-shadow: var(--glow2);
+}
+.lnk-icon { font-size: 20px; }
+.lnk > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.lnk > span:last-child > span:first-child { color: var(--green); }
+.lnk-url { color: var(--cyan); font-size: 10px; }
+
+/* ── TERMINAL EMULATOR ─────────────────────── */
+.terminal-emulator {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+.terminal-output::-webkit-scrollbar { width: 6px; }
+.terminal-output::-webkit-scrollbar-track { background: var(--bg); }
+.terminal-output::-webkit-scrollbar-thumb { background: var(--green3); border-radius: 3px; }
+
+.terminal-line {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 5px;
+}
+
+.terminal-prompt-text {
+  color: var(--green);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-shadow: var(--glow2);
+}
+
+.terminal-command {
+  color: var(--green);
+  flex: 1;
+}
+
+.terminal-output-text {
+  color: var(--green2);
+  white-space: pre-wrap;
+  margin-top: 5px;
+}
+
+.terminal-error {
+  color: var(--red);
+}
+
+.terminal-input-line {
+  background: var(--bg);
+  border-top: 1px solid var(--green4);
+  padding: 8px 15px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.terminal-input-prompt {
+  color: var(--green);
+  white-space: nowrap;
+  text-shadow: var(--glow2);
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 13px;
+  caret-color: var(--green);
+}
+
+.terminal-input::placeholder {
+  color: var(--green4);
+}
+
+/* ── VISITED PAGE ─────────────────────────── */
+.visited-page {
+  background: rgba(0,30,0,0.2);
+  border: 2px dashed var(--green3);
+  border-radius: 2px;
+  padding: 20px;
+  margin: 20px;
+  text-align: center;
+}
+
+.visited-page h2 {
+  color: var(--green);
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* ── NAVEGADOR MODO TEXTO ─────────────────── */
+.text-browser {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.text-browser-header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--green3);
+  padding: 10px 15px;
+  flex-shrink: 0;
+}
+
+.text-browser-title {
+  color: var(--green);
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-shadow: var(--glow2);
+}
+
+.text-browser-url {
+  color: var(--text2);
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.text-browser-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  line-height: 1.6;
+}
+
+.text-browser-content::-webkit-scrollbar { width: 6px; }
+.text-browser-content::-webkit-scrollbar-track { background: var(--bg); }
+.text-browser-content::-webkit-scrollbar-thumb { background: var(--green3); border-radius: 3px; }
+
+.text-browser h1 {
+  color: var(--green);
+  font-size: 14px;
+  margin: 15px 0 10px 0;
+  border-bottom: 1px solid var(--green3);
+  padding-bottom: 5px;
+}
+
+.text-browser h2 {
+  color: var(--green2);
+  font-size: 13px;
+  margin: 12px 0 8px 0;
+}
+
+.text-browser h3 {
+  color: var(--text2);
+  font-size: 12px;
+  margin: 10px 0 6px 0;
+}
+
+.text-browser p {
+  margin: 8px 0;
+  text-align: justify;
+}
+
+.text-browser a {
+  color: var(--cyan);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.text-browser a:hover {
+  color: var(--green);
+  text-shadow: var(--glow2);
+}
+
+.text-browser ul, .text-browser ol {
+  margin: 10px 0 10px 20px;
+}
+
+.text-browser li {
+  margin: 5px 0;
+}
+
+.text-browser blockquote {
+  border-left: 2px solid var(--green3);
+  padding-left: 10px;
+  margin: 10px 0;
+  color: var(--text2);
+}
+
+.text-browser code {
+  background: rgba(0,30,0,0.3);
+  border: 1px solid var(--green4);
+  padding: 2px 4px;
+  border-radius: 1px;
+  color: var(--green);
+}
+
+.text-browser pre {
+  background: rgba(0,30,0,0.3);
+  border: 1px solid var(--green3);
+  padding: 10px;
+  overflow-x: auto;
+  margin: 10px 0;
+  border-radius: 1px;
+}
+
+.text-browser hr {
+  border: none;
+  border-top: 1px solid var(--green3);
+  margin: 15px 0;
+}
+
+.text-browser-footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--green3);
+  padding: 8px 15px;
+  font-size: 11px;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+
+.visited-page p {
+  color: var(--cyan);
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.open-btn {
+  background: var(--green4);
+  border: 1px solid var(--green3);
+  color: var(--green);
+  padding: 8px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-top: 10px;
+  transition: all .2s;
+}
+
+.open-btn:hover {
+  background: var(--green3);
+  box-shadow: var(--glow2);
+}
+
+/* ── MODALS ───────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 5000; opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+.modal-overlay.open {
+  opacity: 1; pointer-events: all;
+}
+.modal {
+  background: var(--bg2); border: 2px solid var(--green);
+  border-radius: 2px; box-shadow: var(--glow);
+  width: 90%; max-width: 500px; max-height: 70vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.modal-header {
+  background: var(--bg); border-bottom: 1px solid var(--green3);
+  padding: 10px; display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.modal-header h3 { color: var(--green); font-size: 12px; letter-spacing: 1px; }
+.modal-close {
+  background: transparent; border: 1px solid var(--green4);
+  color: var(--text2); cursor: pointer; padding: 2px 6px;
+  font-family: var(--mono); font-size: 10px; transition: all .1s;
+  border-radius: 1px;
+}
+.modal-close:hover { border-color: var(--red); color: var(--red); }
+.modal-body {
+  overflow-y: auto; flex: 1; padding: 12px; font-size: 11px;
+}
+.modal-body::-webkit-scrollbar { width: 6px; }
+.modal-body::-webkit-scrollbar-track { background: var(--bg); }
+.modal-body::-webkit-scrollbar-thumb { background: var(--green3); border-radius: 3px; }
+
+.bm-item {
+  background: rgba(0,30,0,0.3); border: 1px solid var(--green4);
+  border-radius: 2px; padding: 8px; margin-bottom: 6px;
+  cursor: pointer; transition: all .1s; display: flex; align-items: center; gap: 8px;
+}
+.bm-item:hover {
+  border-color: var(--green); background: rgba(0,50,0,0.4);
+  box-shadow: var(--glow2);
+}
+.bm-del {
+  background: transparent; border: 1px solid var(--text3);
+  color: var(--text3); padding: 2px 6px; border-radius: 1px;
+  font-size: 10px; cursor: pointer; white-space: nowrap;
+  transition: all .1s;
+}
+.bm-del:hover { border-color: var(--red); color: var(--red); }
+.bm-empty { color: var(--text3); text-align: center; padding: 20px; }
+
+/* ── STATUSBAR ───────────────────────────── */
+.statusbar {
+  height: 20px; background: var(--bg2); border-top: 1px solid var(--green3);
+  display: flex; align-items: center; padding: 0 10px; gap: 15px;
+  font-size: 10px; color: var(--text2); flex-shrink: 0;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.sb-item { display: flex; gap: 4px; }
+.sb-label { color: var(--text3); }
+
+/* ── LAYOUT ───────────────────────────────── */
+.app {
+  width: 100%; height: 100vh; display: flex; flex-direction: column;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- TITLEBAR -->
+  <div class="titlebar">
+    <span class="wb red"></span>
+    <span class="wb yellow"></span>
+    <span class="wb green"></span>
+    <span class="title-text">h4x0r://browser <span class="title-blink">█</span></span>
+    
+    <!-- THEME SELECTOR -->
+    <div class="theme-selector">
+      <button class="theme-btn active" id="theme-hacker" onclick="switchTheme('hacker')" title="Green Hacker Neon">H4CK3R</button>
+      <button class="theme-btn" id="theme-linux" onclick="switchTheme('linux')" title="Ubuntu Linux Purple">LINUX</button>
+      <button class="theme-btn" id="theme-amber" onclick="switchTheme('amber')" title="Retro Amber CRT 80s">AMBER</button>
+      <button class="theme-btn" id="theme-dos" onclick="switchTheme('dos')" title="MS-DOS Blue Classic">DOS</button>
+      <button class="theme-btn" id="theme-c64" onclick="switchTheme('c64')" title="Commodore 64 Vintage">C64</button>
+      <button class="theme-btn" id="theme-matrix" onclick="switchTheme('matrix')" title="Matrix Green 2000s">MATRIX</button>
+      <button class="theme-btn" id="theme-apple" onclick="switchTheme('apple')" title="Apple II Green">APPLE</button>
+    </div>
+    
+    <span class="sys-time" id="sys-time">00:00:00</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar" id="tabs-bar">
+    <button class="tab-new" onclick="newTab()" title="Nueva pestaña (Ctrl+T)">+</button>
+  </div>
+
+  <!-- COMMAND BAR (ADDRESS BAR) -->
+  <div class="cmdbar">
+    <span class="cmd-prompt">$</span>
+    <button class="cmd-nav-btn" onclick="navHome()" title="Inicio">⌂</button>
+    <div class="address-wrap">
+      <span class="addr-proto" id="addr-proto">http://</span>
+      <input type="text" class="address-bar" id="address-bar"
+        placeholder="url or search..." onkeydown="if(event.key==='Enter') navigate();">
+    </div>
+    <button class="exec-btn" onclick="navigate()">EXEC</button>
+    <button class="cmd-nav-btn" onclick="addBookmark()" title="Guardar marcador">★</button>
+    <button class="cmd-nav-btn" onclick="openModal('mod-bm')" title="Marcadores">📑</button>
+    <button class="cmd-nav-btn" onclick="openModal('mod-hist')" title="Historial">⏱</button>
+    <button class="cmd-nav-btn" onclick="newTab('text-browser')" title="Navegador Texto">⌨📄</button>
+  </div>
+
+  <!-- BOOKMARKS BAR -->
+  <div class="bm-bar" id="bm-bar"></div>
+
+  <!-- PAGES CONTAINER -->
+  <div class="pages-container" id="pages-container"></div>
+
+  <!-- STATUSBAR -->
+  <div class="statusbar">
+    <span class="sb-item"><span class="sb-label">url:</span> <span id="sb-url">~</span></span>
+    <span style="flex:1"></span>
+    <span class="sb-item"><span class="sb-label">time:</span> <span id="sb-clock">00:00:00</span></span>
+  </div>
+</div>
+
+<!-- BOOKMARKS MODAL -->
+<div class="modal-overlay" id="mod-bm">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>bookmarks.db</h3>
+      <button class="modal-close" onclick="closeModal('mod-bm')">✕</button>
+    </div>
+    <div class="modal-body" id="bm-list"></div>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="modal-overlay" id="mod-hist">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>access.log</h3>
+      <button class="modal-close" onclick="closeModal('mod-hist')">✕</button>
+    </div>
+    <div class="modal-body" id="hist-list"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────
+// LINUX COMMANDS SIMULATOR
+// ─────────────────────────────────────────
+const fileSystem = {
+  '/home/root': {
+    'Documents': { 
+      'README.txt': 'Bienvenido a h4x0r-browser Terminal Emulator\n\n=== GUÍA DE USO ===\nEste es un emulador educativo de terminal Linux.\nPuedes practicar comandos y aprender.',
+      'notas.txt': 'Mis notas:\n- Aprender Linux\n- Practicar comandos\n- Dominar la terminal',
+      'script.sh': '#!/bin/bash\necho "Hola desde script"\nls -la'
+    },
+    'Desktop': { 'proyecto.txt': 'Mi proyecto en progreso' },
+    'Downloads': { 'archivo.zip': 'Archivo comprimido' },
+    'Pictures': { 'screenshot.png': 'Captura de pantalla' },
+    '.bashrc': '# Bash configuration\nalias ll="ls -la"',
+    '.profile': '# Profile configuration',
+    '.ssh': { 'id_rsa': 'Private key...', 'id_rsa.pub': 'Public key...' }
+  },
+  '/usr/bin': {
+    'ls': 'bin/ls',
+    'cat': 'bin/cat',
+    'grep': 'bin/grep',
+    'python3': 'bin/python3',
+    'bash': 'bin/bash'
+  },
+  '/var/log': {
+    'system.log': 'System started at 2024-01-15 09:30:22\nKernel initialized\nServices running',
+    'auth.log': 'root login at 09:31:15\nSSH key accepted',
+    'apache2.log': 'Web server started\nRequests being processed'
+  },
+  '/etc': {
+    'passwd': 'root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000:user:/home/user:/bin/bash',
+    'hostname': 'h4x0r-browser',
+    'os-release': 'NAME="Ubuntu"\nVERSION="22.04.1 LTS"'
+  }
+};
+
+let currentPath = '/home/root';
+let commandHistory = [];
+let historyIndex = -1;
+
+const commands = {
+  'help': () => {
+    return `╔═══════════════════════════════════════════════════════════╗
+║      COMANDOS LINUX - h4x0r-browser Terminal v1.0       ║
+╚═══════════════════════════════════════════════════════════╝
+
+NAVEGACIÓN & ARCHIVOS:
+  pwd               Mostrar directorio actual
+  cd [dir]          Cambiar directorio (cd .. para atrás)
+  ls                Listar archivos
+  ls -l             Listar en detalle
+  ls -la            Listar todos (con ocultos)
+  tree              Ver estructura de directorios
+  find [texto]      Buscar archivos
+  cat [archivo]     Mostrar contenido
+  head [archivo]    Primeras 10 líneas
+  tail [archivo]    Últimas 10 líneas
+  wc [archivo]      Contar líneas/palabras/bytes
+  
+EDICIÓN & CREACIÓN:
+  touch [archivo]   Crear archivo vacío
+  echo [texto]      Mostrar/crear texto
+  mkdir [dir]       Crear directorio
+  mkdir -p [dir]    Crear dirs anidados
+  rm [archivo]      Eliminar archivo
+  rm -r [dir]       Eliminar directorio
+  cp [src] [dst]    Copiar archivo
+  mv [src] [dst]    Mover/renombrar
+  
+BÚSQUEDA & FILTRADO:
+  grep [txt] [ar]   Buscar en archivo
+  grep -i [txt]     Busca sin mayúsculas
+  grep -n [txt]     Muestra números línea
+  sort [archivo]    Ordenar líneas
+  uniq [archivo]    Eliminar duplicados
+  
+PERMISOS & PROPIETARIO:
+  chmod 755 [ar]    Cambiar permisos
+  chmod +x [ar]     Hacer ejecutable
+  chown user [ar]   Cambiar propietario
+  sudo [cmd]        Ejecutar como admin
+  
+INFORMACIÓN DEL SISTEMA:
+  whoami            Usuario actual
+  id                ID usuario/grupo
+  date              Fecha y hora
+  cal               Calendario
+  uptime            Tiempo en ejecución
+  df -h             Espacio en disco
+  du -sh [dir]      Tamaño directorio
+  ps aux            Procesos en ejecución
+  top               Monitor de procesos
+  free -h           Memoria disponible
+  uname -a          Información sistema
+  lsb_release -a    Versión Ubuntu/Debian
+  hostname          Nombre máquina
+  whoami            Usuario actual (root)
+  
+RED & CONEXIÓN:
+  ping [host]       Verificar conectividad
+  ifconfig          Configuración red
+  ip addr           Direcciones IP
+  netstat -an       Conexiones activas
+  ss -tlnp          Puertos escuchando
+  
+COMPRESIÓN:
+  tar -czf [ar]     Comprimir carpeta
+  tar -xzf [ar]     Descomprimir
+  gzip [archivo]    Comprimir archivo
+  unzip [archivo]   Descomprimir ZIP
+  
+PROCESOS:
+  ps                Procesos usuario
+  ps aux            Todos los procesos
+  kill [PID]        Terminar proceso
+  killall [nombre]  Terminar por nombre
+  bg                Segundo plano
+  fg                Primer plano
+  jobs              Ver trabajos
+  
+HISTORIAL & ALIAS:
+  history           Ver historial
+  clear             Limpiar pantalla
+  alias ll="ls -la" Crear alias
+  type [cmd]        Tipo de comando
+  which [cmd]       Dónde está comando
+  
+DIVERSIÓN:
+  screenfetch       Ver info estilo
+  neofetch          Info del sistema
+  cowsay [texto]    Vaca habla
+  figlet [texto]    Arte ASCII
+  lolcat            Texto arcoíris
+  sl                Tren 🚂
+  apt-get moo       🐄 Sorpresa!
+  
+EJEMPLOS:
+  cd /home/root     Ir a carpeta
+  ls -la            Ver todo detalle
+  cat Documents/README.txt   Ver archivo
+  echo "Hola Linux" > archivo.txt  Crear archivo
+  grep "texto" archivo.txt   Buscar texto
+  find . -name "*.txt"       Buscar archivos .txt`;
+  },
+  
+  'clear': () => {
+    document.getElementById('terminal-output').innerHTML = '';
+    return '';
+  },
+  
+  'whoami': () => 'root',
+  
+  'id': () => 'uid=0(root) gid=0(root) grupos=0(root)',
+  
+  'date': () => new Date().toLocaleString('es-MX'),
+  
+  'pwd': () => currentPath,
+  
+  'hostname': () => 'h4x0r-browser',
+  
+  'cal': () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const monthName = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][month];
+    return `      ${monthName} ${year}\ndo lu ma mi ju vi sá\n 1  2  3  4  5  6  7\n 8  9 10 11 12 13 14\n15 16 17 18 19 20 21\n22 23 24 25 26 27 28\n29 30`;
+  },
+  
+  'uptime': () => {
+    const updays = Math.floor(Math.random() * 365);
+    const uphours = Math.floor(Math.random() * 24);
+    return ` ${new Date().toLocaleTimeString('es-MX')} up ${updays} days, ${uphours}:${Math.floor(Math.random()*60)} min, 1 user, load average: 0.5, 0.3, 0.2`;
+  },
+  
+  'df -h': () => {
+    return `Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       100G   45G   55G  45% /
+tmpfs           3.9G     0  3.9G   0% /dev/shm
+/dev/sda2        50G   12G   38G  24% /home`;
+  },
+  
+  'free -h': () => {
+    return `              total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       2.3Gi       3.2Gi       145Mi       2.3Gi       4.9Gi
+Swap:          2.0Gi          0B       2.0Gi`;
+  },
+  
+  'uname -a': () => 'Linux h4x0r-browser 6.7.0-generic #1 SMP x86_64 GNU/Linux',
+  
+  'lsb_release -a': () => {
+    return `Distributor ID: Ubuntu
+Release:        22.04.1
+Codename:       jammy
+Description:    Ubuntu 22.04.1 LTS`;
+  },
+  
+  'ps aux': () => {
+    return `USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.0  0.1   1024  512 ?        Ss   09:00   0:00 /init
+root        42  0.0  0.2   2048 1024 ?        Ss   09:00   0:01 /usr/bin/bash
+root        100 0.1  0.5   5120 2560 ?        S    09:15   0:02 /usr/bin/python3
+root        234 0.0  0.1   1536  768 ?        S    09:30   0:00 /usr/bin/sleep`;
+  },
+  
+  'ping google.com': () => {
+    return `PING google.com (142.250.185.46): 56 data bytes
+64 bytes from 142.250.185.46: icmp_seq=0 ttl=119 time=15.234 ms
+64 bytes from 142.250.185.46: icmp_seq=1 ttl=119 time=14.891 ms
+64 bytes from 142.250.185.46: icmp_seq=2 ttl=119 time=15.002 ms`;
+  },
+  
+  'ifconfig': () => {
+    return `eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>
+        inet 192.168.1.100  netmask 255.255.255.0
+        inet6 fe80::1:2:3:4  prefixlen 64
+        ether 08:00:27:4e:66:99  txqueuelen 1000
+        RX packets 1234567  bytes 987654321 (943.2 MiB)
+        TX packets 654321  bytes 123456789 (117.7 MiB)`;
+  },
+  
+  'screenfetch': () => {
+    return `
+                     ##############
+                   ################ 
+                   ####       ####
+                   ##  h4x0r  ##
+                   ##browser  ##
+                   ####       ####
+                   ################ 
+                     ##############
+
+    OS: Linux h4x0r-browser 6.7.0
+    Host: Virtual Machine
+    Kernel: x86_64 GNU/Linux
+    CPU: 4x Intel(R) Core(TM)
+    RAM: 7.8 GB / 8 GB
+    Shell: /bin/bash
+    Uptime: 234 days, 15 hours`;
+  },
+  
+  'cowsay Hola Linux': () => {
+    return ` _____________
+< Hola Linux >
+ _____________
+        \\   ^__^
+         \\  (oo)\\_______
+            (__)\\       )\\/\\
+                ||----w |
+                ||     ||`;
+  },
+  
+  'figlet h4x0r': () => {
+    return ` _     _  ___  ____     ___
+| |   | ||_  ||  _ \\   / __|
+| |_  | |  | || |_) | | (__ 
+|  _| | |  | ||  _ <   \\___ \\
+| |_  | |  | || | \\ \\  |____) |
+ \\_|  |_| |___||_|  \\_\\ (____/ `;
+  },
+  
+  'apt-get moo': () => {
+    return `                   ^__^
+                   (oo)\\_______
+                   (__)\       )\\/\\
+                       ||----w |
+                       ||     ||
+    
+    Have you mooed today?...`;
+  }
+};
+
+function executeCommand(cmd) {
+  const trimmed = cmd.trim();
+  if (!trimmed) return '';
+  
+  const parts = trimmed.split(' ');
+  const command = parts[0];
+  const args = parts.slice(1).join(' ');
+  
+  // Comandos predefinidos exactos
+  if (commands[trimmed]) {
+    return commands[trimmed]();
+  }
+  if (commands[command]) {
+    return commands[command](args);
+  }
+  
+  // Comandos con opciones
+  const cmdWithArg = `${command} ${parts[1] || ''}`.trim();
+  if (commands[cmdWithArg]) {
+    return commands[cmdWithArg]();
+  }
+  
+  // Comandos dinámicos
+  if (command === 'ls') {
+    const dir = args.replace(/\s+-l.*|-la.*|-a.*/, '').trim() || currentPath;
+    if (fileSystem[dir]) {
+      const items = Object.keys(fileSystem[dir]);
+      if (args.includes('-l') || args.includes('-a')) {
+        return items.map(i => `-rw-r--r-- 1 root root 4096 Jan 15 09:30 ${i}`).join('\n');
+      }
+      return items.length ? items.join('\n') : '(vacío)';
+    }
+    return `ls: no se puede acceder a '${dir}': No existe ese archivo o directorio`;
+  }
+  
+  if (command === 'cat') {
+    const filePath = args.split(/\s+/)[0];
+    const pathParts = filePath.split('/').filter(p => p);
+    let target = fileSystem;
+    for (let part of pathParts) {
+      if (target[part]) target = target[part];
+      else { target = null; break; }
+    }
+    if (typeof target === 'string') return target;
+    return `cat: ${filePath}: No existe ese archivo`;
+  }
+  
+  if (command === 'head') {
+    const file = args.split(/\s+/)[0];
+    return `[Primeras 10 líneas de ${file}]\n(Use cat para ver el contenido completo)`;
+  }
+  
+  if (command === 'tail') {
+    const file = args.split(/\s+/)[0];
+    return `[Últimas 10 líneas de ${file}]\n(Use cat para ver el contenido completo)`;
+  }
+  
+  if (command === 'cd') {
+    const dir = args || '/home/root';
+    if (fileSystem[dir] || dir === '.' || dir === '..' || dir === '/home/root') {
+      if (dir === '..') currentPath = currentPath.substring(0, currentPath.lastIndexOf('/')) || '/';
+      else if (dir !== '.') currentPath = dir;
+      return '';
+    }
+    return `bash: cd: ${dir}: No existe ese directorio`;
+  }
+  
+  if (command === 'echo') {
+    let text = args;
+    if (text.includes('>')) {
+      const [content, file] = text.split('>').map(s => s.trim());
+      return `[Archivo '${file}' creado]`;
+    }
+    return text;
+  }
+  
+  if (command === 'tree') {
+    let output = '';
+    for (let dir in fileSystem) {
+      output += dir + '\n';
+      const items = fileSystem[dir];
+      for (let item in items) {
+        output += '  ├── ' + item + '\n';
+      }
+    }
+    return output;
+  }
+  
+  if (command === 'find') {
+    return `./Documents/README.txt\n./Downloads/archivo.zip\n./Desktop/proyecto.txt`;
+  }
+  
+  if (command === 'grep') {
+    return `matches found in file`;
+  }
+  
+  if (command === 'mkdir' || command === 'touch' || command === 'rm' || command === 'cp' || command === 'mv') {
+    return ``;
+  }
+  
+  if (command === 'sudo') {
+    const subcmd = parts.slice(1).join(' ');
+    return executeCommand(subcmd);
+  }
+  
+  if (command === 'type') {
+    return `${args} is a shell builtin`;
+  }
+  
+  if (command === 'which') {
+    return `/usr/bin/${args}`;
+  }
+  
+  if (command === 'sort' || command === 'uniq' || command === 'wc' || command === 'chmod' || command === 'chown' || 
+      command === 'tar' || command === 'gzip' || command === 'zip' || command === 'kill' || command === 'killall' ||
+      command === 'jobs' || command === 'bg' || command === 'fg' || command === 'alias' || command === 'history' ||
+      command === 'sl' || command === 'lolcat') {
+    return `[${command}: comando simulado ejecutado]`;
+  }
+  
+  return `bash: ${command}: no encontrado`;
+}
+
+// ─────────────────────────────────────────
+// THEME MANAGEMENT
+// ─────────────────────────────────────────
+function switchTheme(theme) {
+  // Remover todos los temas
+  document.body.classList.remove('linux-theme', 'amber-theme', 'dos-theme', 'c64-theme', 'matrix-theme', 'apple-theme');
+  
+  // Remover active de todos los botones
+  document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+  
+  // Agregar tema seleccionado
+  if(theme === 'linux') {
+    document.body.classList.add('linux-theme');
+    document.getElementById('theme-linux').classList.add('active');
+  } else if(theme === 'amber') {
+    document.body.classList.add('amber-theme');
+    document.getElementById('theme-amber').classList.add('active');
+  } else if(theme === 'dos') {
+    document.body.classList.add('dos-theme');
+    document.getElementById('theme-dos').classList.add('active');
+  } else if(theme === 'c64') {
+    document.body.classList.add('c64-theme');
+    document.getElementById('theme-c64').classList.add('active');
+  } else if(theme === 'matrix') {
+    document.body.classList.add('matrix-theme');
+    document.getElementById('theme-matrix').classList.add('active');
+  } else if(theme === 'apple') {
+    document.body.classList.add('apple-theme');
+    document.getElementById('theme-apple').classList.add('active');
+  } else {
+    document.getElementById('theme-hacker').classList.add('active');
+  }
+  
+  localStorage.setItem('h4x_theme', theme);
+}
+
+const savedTheme = localStorage.getItem('h4x_theme') || 'hacker';
+if(savedTheme === 'linux') switchTheme('linux');
+
+// ─────────────────────────────────────────
+// DATA & STATE
+// ─────────────────────────────────────────
+const LINKS = [
+  { name: 'Google', desc: 'Search Engine', url: 'https://google.com', icon: '🔍' },
+  { name: 'YouTube', desc: 'Video Streaming', url: 'https://youtube.com', icon: '▶️' },
+  { name: 'GitHub', desc: 'Code Repository', url: 'https://github.com', icon: '💻' },
+  { name: 'Wikipedia', desc: 'Knowledge Base', url: 'https://wikipedia.org', icon: '📖' },
+  { name: 'Reddit', desc: 'Social News', url: 'https://reddit.com', icon: '📰' },
+  { name: 'Twitter/X', desc: 'Social Media', url: 'https://x.com', icon: '𝕏' }
+];
+
+let tabs = [];
+let activeId = null;
+let bookmarks = [];
+let history_ = [];
+
+function loadStorage() {
+  try {
+    bookmarks = JSON.parse(localStorage.getItem('h4x_bm') || '[]');
+    history_ = JSON.parse(localStorage.getItem('h4x_hist') || '[]');
+  } catch { }
+  renderBmBar();
+}
+
+loadStorage();
+updateProto();
+
+// ─────────────────────────────────────────
+// TABS MANAGEMENT
+// ─────────────────────────────────────────
+function newTab(type) {
+  const id = Date.now();
+  const isTerminal = type === 'terminal';
+  const isTextBrowser = type === 'text-browser';
+  const title = isTerminal ? '⌨ TERMINAL' : isTextBrowser ? '📄 TEXT' : '~';
+  const tab = { id, url: '', title, type: type || 'browser' };
+  tabs.push(tab);
+
+  const tabEl = document.createElement('div');
+  tabEl.id = 'tab-el-' + id;
+  tabEl.className = 'tab';
+  tabEl.innerHTML = `<span class="tab-title" id="ttl-${id}">${tab.title}</span><span class="tab-close" onclick="closeTab(${id},event)">×</span>`;
+  tabEl.onclick = () => activateTab(id);
+  document.getElementById('tabs-bar').insertBefore(tabEl, document.getElementById('tabs-bar').lastChild);
+
+  const pageEl = document.createElement('div');
+  pageEl.id = 'page-' + id;
+  pageEl.className = 'page';
+  document.getElementById('pages-container').appendChild(pageEl);
+
+  activateTab(id);
+  if(isTerminal) {
+    renderTerminal(id);
+  } else if(isTextBrowser) {
+    renderTextBrowser(id);
+  } else {
+    renderHome(id);
+  }
+}
+
+function activateTab(id) {
+  const oldTab = document.getElementById('tab-el-'+activeId);
+  if(oldTab) oldTab.classList.remove('active');
+  const oldPage = document.getElementById('page-'+activeId);
+  if(oldPage) oldPage.classList.remove('active');
+
+  activeId = id;
+  document.getElementById('tab-el-'+id).classList.add('active');
+  document.getElementById('page-'+id).classList.add('active');
+
+  const tab = tabs.find(t=>t.id===id);
+  if(tab) {
+    document.getElementById('address-bar').value = tab.url || '';
+    document.getElementById('sb-url').textContent = tab.title;
+    updateProto(tab.url);
+  }
+}
+
+function closeTab(id, e) {
+  if(e) e.stopPropagation();
+  const idx = tabs.findIndex(t=>t.id===id);
+  if(idx===-1) return;
+  tabs.splice(idx, 1);
+  document.getElementById('tab-el-' + id)?.remove();
+  document.getElementById('page-' + id)?.remove();
+  if(!tabs.length) { newTab(); return; }
+  activateTab(tabs[Math.min(idx, tabs.length-1)].id);
+}
+
+// ─────────────────────────────────────────
+// TERMINAL RENDERER
+// ─────────────────────────────────────────
+function renderTerminal(id) {
+  const page = document.getElementById('page-'+id);
+  if(!page) return;
+  
+  page.innerHTML = `
+    <div class="terminal-emulator">
+      <div class="terminal-output" id="terminal-output">
+        <div style="color: var(--cyan);">Welcome to h4x0r-browser Terminal Emulator v1.0</div>
+        <div style="color: var(--cyan);">Type 'help' para obtener ayuda</div>
+        <div style="color: var(--cyan);">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+        <br>
+      </div>
+      <div class="terminal-input-line">
+        <span class="terminal-input-prompt">root@h4x0r:~$</span>
+        <input type="text" class="terminal-input" id="terminal-input" placeholder="Escribe un comando..." onkeydown="handleTerminalInput(event)">
+      </div>
+    </div>`;
+  
+  setTimeout(() => {
+    document.getElementById('terminal-input').focus();
+  }, 100);
+}
+
+function renderTextBrowser(id) {
+  const page = document.getElementById('page-'+id);
+  if(!page) return;
+  
+  // Actualizar tab
+  const tab = tabs.find(t => t.id === id);
+  if(tab) tab.title = '📄 TEXT';
+  const tabEl = document.getElementById('tab-el-' + id);
+  if(tabEl) tabEl.querySelector('.tab-title').textContent = '📄 TEXT';
+  
+  document.getElementById('address-bar').value = '';
+  document.getElementById('sb-url').textContent = '~';
+  
+  page.innerHTML = `
+    <div class="text-browser">
+      <div class="text-browser-header">
+        <div class="text-browser-title">📄 NAVEGADOR MODO TEXTO - ULTRA RÁPIDO</div>
+        <div class="text-browser-url">Escribe una URL en la barra de dirección y presiona ENTER</div>
+      </div>
+      <div class="text-browser-content" id="text-content">
+        <h1>═══ NAVEGADOR MODO TEXTO PURO ═══</h1>
+        
+        <p><strong>INSTRUCCIONES:</strong></p>
+        <p>1. Escribe una URL en la barra de dirección (ej: example.com)</p>
+        <p>2. Presiona ENTER o haz click en EXEC</p>
+        <p>3. La página se cargará en MODO TEXTO PURO</p>
+        <p>4. Sin imágenes, sin CSS pesado, sin JavaScript</p>
+        
+        <h2>VENTAJAS:</h2>
+        <ul>
+          <li>⚡ Carga en menos de 1 segundo</li>
+          <li>💾 Consume &lt;10KB de datos por página</li>
+          <li>🌐 Funciona con cualquier conexión</li>
+          <li>👁️ Perfecto para lectores de pantalla</li>
+          <li>🔒 Sin rastreo, sin publicidad</li>
+        </ul>
+        
+        <h2>SITIOS RECOMENDADOS:</h2>
+        <ul>
+          <li><strong>example.com</strong> - Sitio simple de prueba</li>
+          <li><strong>wikipedia.org</strong> - Enciclopedia completa</li>
+          <li><strong>news.ycombinator.com</strong> - Noticias tech</li>
+          <li><strong>reddit.com</strong> - Comunidades</li>
+          <li><strong>github.com</strong> - Repositorios</li>
+          <li><strong>lobste.rs</strong> - Agregador tech</li>
+        </ul>
+        
+        <h2>CÓMO FUNCIONA:</h2>
+        <p>1. Descargas el HTML REAL del servidor</p>
+        <p>2. Se extrae solo el contenido de texto</p>
+        <p>3. Se eliminan imágenes, CSS y scripts</p>
+        <p>4. Se renderiza en formato legible</p>
+        <p>5. Resultado: página en &lt;1 segundo</p>
+        
+        <h2>ESTADÍSTICAS:</h2>
+        <pre>Modo Gráfico: 2-5 MB | 5-15 segundos
+Modo Texto:  &lt;10 KB  | &lt;1 segundo
+Ahorro:      95-99%  | 10-50x más rápido</pre>
+        
+        <hr style="border: none; border-top: 1px solid var(--green3); margin: 20px 0;">
+        
+        <p style="color: var(--text3);">LISTO PARA NAVEGAR | Escribe URL arriba</p>
+      </div>
+      <div class="text-browser-footer">
+        Status: READY | Mode: TEXT ONLY | Waiting for URL...
+      </div>
+    </div>`;
+}
+
+function loadTextUrl(id, url) {
+  const page = document.getElementById('page-'+id);
+  if(!page) return;
+  
+  // Si no existe text-content, renderizar la página de navegador de texto primero
+  let contentDiv = document.getElementById('text-content');
+  if(!contentDiv) {
+    renderTextBrowser(id);
+    contentDiv = document.getElementById('text-content');
+  }
+  
+  document.getElementById('address-bar').value = url;
+  document.getElementById('sb-url').textContent = url;
+  updateProto(url);
+  addHist(url);
+  
+  const domain = getDomain(url);
+  
+  // Mostrar estado de carga
+  contentDiv.innerHTML = `
+    <p style="color: var(--cyan);">⏳ [→] Conectando a ${domain}...</p>
+    <p style="color: var(--cyan);">⏳ [→] Descargando contenido...</p>
+    <p style="color: var(--cyan);">⏳ [→] Procesando HTML...</p>
+    <p style="color: var(--cyan);">⏳ [→] Extrayendo texto...</p>
+  `;
+  
+  // Asegurar que la URL tenga protocolo
+  let finalUrl = url;
+  if (!finalUrl.startsWith('http')) {
+    finalUrl = 'https://' + finalUrl;
+  }
+  
+  // Usar CORS proxy funcional
+  const startTime = Date.now();
+  const proxyUrl = `https://cors-anywhere.herokuapp.com/${finalUrl}`;
+  
+  // Intentar con múltiples proxies
+  Promise.race([
+    fetch(proxyUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+      }
+    }).then(r => {
+      if(!r.ok) throw new Error('Proxy error');
+      return r.text();
+    }),
+    // Fallback a otro proxy
+    fetch(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(finalUrl)}`).then(r => r.text()),
+    // Timeout
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 10000))
+  ])
+    .then(html => {
+      const endTime = Date.now();
+      const loadTime = ((endTime - startTime) / 1000).toFixed(2);
+      
+      try {
+        // Extraer contenido del HTML REAL
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        
+        // Remover elementos innecesarios
+        doc.querySelectorAll('script, style, noscript, iframe, svg, .ad, .advertisement, .sidebar').forEach(el => el.remove());
+        
+        // Obtener texto
+        let text = doc.body.innerText || doc.documentElement.innerText || '';
+        
+        // Limpiar espacios excesivos
+        text = text.replace(/\n\n+/g, '\n').trim();
+        
+        // Obtener título
+        const title = doc.querySelector('title')?.innerText || domain;
+        
+        // Limitar líneas
+        const lines = text.split('\n').slice(0, 250);
+        const displayText = lines.join('\n');
+        const sizeKB = (displayText.length / 1024).toFixed(2);
+        
+        // Mostrar contenido REAL
+        const contentDivCurrent = document.getElementById('text-content');
+        if(contentDivCurrent) {
+          contentDivCurrent.innerHTML = `
+<h1>${escapeHtml(title)}</h1>
+<p style="color: var(--text2);">Fuente REAL: <code>${escapeHtml(finalUrl)}</code></p>
+
+<h2>✓ CONTENIDO DESCARGADO Y PROCESADO:</h2>
+<pre style="background: rgba(0,30,0,0.3); border: 1px solid var(--green3); padding: 10px; border-radius: 2px; overflow-x: auto; font-size: 11px; line-height: 1.4; max-height: 400px; overflow-y: auto;">
+${escapeHtml(displayText)}
+</pre>
+
+<h2>INFORMACIÓN DE LA PÁGINA:</h2>
+<pre style="background: rgba(0,30,0,0.3); border: 1px solid var(--green3); padding: 10px; border-radius: 2px;">
+URL: ${escapeHtml(finalUrl)}
+Dominio: ${domain}
+Título: ${escapeHtml(title)}
+Status: 200 OK
+Modo: TEXT ONLY (SIN IMÁGENES)
+Tamaño Real: ${sizeKB} KB
+Tiempo Carga: ${loadTime}s
+Líneas: ${lines.length}
+Encoding: UTF-8
+</pre>
+
+<h2>CARACTERÍSTICAS:</h2>
+<p>✓ Contenido AUTÉNTICO descargado desde el servidor real</p>
+<p>✓ Sin imágenes (ahorro 95% datos)</p>
+<p>✓ Sin CSS pesado</p>
+<p>✓ Sin JavaScript</p>
+<p>✓ Sin publicidad ni rastreadores</p>
+<p>✓ Carga en ${loadTime}s</p>
+
+<p style="margin-top: 20px; color: var(--text3);">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<p style="color: var(--text3);">CONTENIDO REAL descargado | Modo texto puro | Ultra-rápido</p>
+          `;
+          
+          // Actualizar footer
+          const statusDiv = document.querySelector('.text-browser-footer');
+          if(statusDiv) {
+            statusDiv.textContent = `Status: OK (200) | Domain: ${domain} | Size: ${sizeKB} KB | Time: ${loadTime}s | Lines: ${lines.length}`;
+          }
+        }
+      } catch(err) {
+        showTextError(domain, finalUrl, err, id, loadTime);
+      }
+    })
+    .catch(err => {
+      const endTime = Date.now();
+      const loadTime = ((endTime - startTime) / 1000).toFixed(2);
+      showTextError(domain, finalUrl, err, id, loadTime);
+    });
+  
+  updateTab(id, finalUrl, domain);
+}
+
+function showTextError(domain, url, err, id, loadTime = '0.00') {
+  const contentDiv = document.getElementById('text-content');
+  if(!contentDiv) return;
+  
+  contentDiv.innerHTML = `
+<h1>✗ ERROR AL DESCARGAR ${domain}</h1>
+<p style="color: var(--red);">Error: ${escapeHtml(err.message)}</p>
+
+<h2>RAZONES POSIBLES:</h2>
+<ul>
+  <li>La URL es incorrecta o el sitio no existe</li>
+  <li>El servidor rechazó la conexión</li>
+  <li>Timeout (conexión demasiado lenta)</li>
+  <li>El sitio requiere autenticación</li>
+  <li>El servidor está bloqueado</li>
+</ul>
+
+<h2>SITIOS QUE FUNCIONAN BIEN:</h2>
+<pre style="background: rgba(0,30,0,0.3); border: 1px solid var(--green3); padding: 10px; border-radius: 2px;">
+example.com - Sitio simple de prueba
+wikipedia.org - Enciclopedia
+news.ycombinator.com - Noticias tech
+reddit.com - Comunidades
+github.com - Repositorios
+lobste.rs - Agregador tech
+</pre>
+
+<p style="margin-top: 20px; color: var(--text3);">Intenta con otra URL. Tiempo de intento: ${loadTime}s</p>
+  `;
+}
+
+function escapeHtml(text) {
+  if(!text) return '';
+  const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+  return String(text).replace(/[&<>"']/g, m => map[m]);
+}
+
+function handleTerminalInput(event) {
+  if (event.key === 'Enter') {
+    const input = document.getElementById('terminal-input');
+    const cmd = input.value;
+    const output = document.getElementById('terminal-output');
+    
+    // Mostrar comando ejecutado
+    const cmdLine = document.createElement('div');
+    cmdLine.className = 'terminal-line';
+    cmdLine.innerHTML = `<span class="terminal-prompt-text">root@h4x0r:~$</span> <span class="terminal-command">${cmd}</span>`;
+    output.appendChild(cmdLine);
+    
+    // Ejecutar comando
+    const result = executeCommand(cmd);
+    if (result) {
+      const resultLine = document.createElement('div');
+      resultLine.className = 'terminal-output-text';
+      resultLine.textContent = result;
+      output.appendChild(resultLine);
+    }
+    
+    // Agregar espacio
+    const space = document.createElement('div');
+    space.innerHTML = '<br>';
+    output.appendChild(space);
+    
+    // Scroll al final
+    output.scrollTop = output.scrollHeight;
+    
+    // Limpiar input
+    input.value = '';
+    commandHistory.push(cmd);
+    historyIndex = commandHistory.length;
+  }
+  
+  // Historial con flechas
+  if (event.key === 'ArrowUp') {
+    event.preventDefault();
+    if (historyIndex > 0) {
+      historyIndex--;
+      document.getElementById('terminal-input').value = commandHistory[historyIndex];
+    }
+  }
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    if (historyIndex < commandHistory.length - 1) {
+      historyIndex++;
+      document.getElementById('terminal-input').value = commandHistory[historyIndex];
+    } else {
+      historyIndex = commandHistory.length;
+      document.getElementById('terminal-input').value = '';
+    }
+  }
+}
+
+// ─────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────
+function navigate() {
+  let v = document.getElementById('address-bar').value.trim();
+  if(!v) return;
+  
+  // Detectar si estamos en navegador de texto
+  const currentTab = tabs.find(t => t.id === activeId);
+  
+  if(currentTab && currentTab.type === 'text-browser') {
+    // Si es navegador de texto, usar loadTextUrl directamente
+    if(!v.startsWith('http') && !v.includes('.'))
+      v = 'https://google.com/search?q=' + encodeURIComponent(v);
+    else if(!v.startsWith('http'))
+      v = 'https://' + v;
+    loadTextUrl(activeId, v);
+  } else {
+    // Si es navegador normal, usar navegateTo
+    if(!v.startsWith('http') && !v.includes('.'))
+      v = 'https://google.com/search?q=' + encodeURIComponent(v);
+    else if(!v.startsWith('http'))
+      v = 'https://' + v;
+    navigateTo(v);
+  }
+}
+
+function navigateTo(url) {
+  if(!activeId) newTab(); 
+  loadUrl(activeId, url);
+}
+
+function loadUrl(id, url) {
+  const tab = tabs.find(t => t.id === id);
+  
+  // Si es navegador de texto, usar loadTextUrl
+  if(tab && tab.type === 'text-browser') {
+    loadTextUrl(id, url);
+    return;
+  }
+  
+  // Si no, usar navegador normal
+  const page = document.getElementById('page-' + id);
+  if(!page) return;
+  page.innerHTML = '';
+
+  if(tab) tab.url = url;
+  
+  document.getElementById('address-bar').value = url;
+  document.getElementById('sb-url').textContent = url;
+  updateProto(url);
+  addHist(url);
+
+  const domain = getDomain(url);
+  const displayUrl = url.length > 60 ? url.substring(0, 57) + '...' : url;
+  
+  page.innerHTML = `
+    <div class="home-page">
+      <div class="visited-page">
+        <h2>[LOADING] ${domain}</h2>
+        <p>URL: ${displayUrl}</p>
+        <p>Status: 200 OK</p>
+        <p style="margin-top: 15px; color: var(--cyan);">
+          ⚠️ Los iframes no pueden cargar contenido externo<br>
+          Abre el enlace en una nueva ventana para navegar
+        </p>
+        <button class="open-btn" onclick="window.open('${url}', '_blank')">
+          OPEN IN NEW WINDOW ➜
+        </button>
+        <button class="open-btn" onclick="navHome()" style="background: var(--green4);">
+          BACK TO HOME
+        </button>
+      </div>
+
+      <div class="section-header">cached_pages</div>
+      <div class="link-grid" style="margin-bottom: 40px;">
+        ${LINKS.map(l => `
+          <div class="lnk" onclick="navigateTo('${l.url}')">
+            <span class="lnk-icon">${l.icon}</span>
+            <span>
+              <span>${l.name}</span>
+              <span class="lnk-url">${l.desc}</span>
+            </span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+  updateTab(id, url, domain);
+}
+
+function updateTab(id, url, title) {
+  const tab = tabs.find(t => t.id === id);
+  if(tab) { tab.url = url; tab.title = title; }
+  const el = document.getElementById('ttl-' + id);
+  if(el) el.textContent = title.length > 18 ? title.slice(0,18)+'…' : title;
+}
+
+function getDomain(url) {
+  try { return new URL(url).hostname.replace('www.',''); } catch { return url; }
+}
+
+function updateProto(url) {
+  const el = document.getElementById('addr-proto');
+  if(!url) { el.textContent = 'http://'; el.style.color='var(--text3)'; return; }
+  if(url.startsWith('https')) { el.textContent = 'https://'; el.style.color = 'var(--green3)'; }
+  else { el.textContent = 'http://'; el.style.color = 'var(--amber)'; }
+}
+
+function navHome() {
+  const page = document.getElementById('page-' + activeId);
+  const tab = tabs.find(t => t.id === activeId);
+  if (tab && tab.type === 'terminal') {
+    renderTerminal(activeId);
+  } else if (tab && tab.type === 'text-browser') {
+    renderTextBrowser(activeId);
+  } else if(page) {
+    renderHome(activeId);
+  }
+  document.getElementById('address-bar').value = '';
+  document.getElementById('sb-url').textContent = '~';
+}
+
+// ─────────────────────────────────────────
+// HOME PAGE
+// ─────────────────────────────────────────
+function renderHome(id) {
+  const page = document.getElementById('page-'+id);
+  if(!page) return;
+  updateTab(id, null, '~');
+  document.getElementById('address-bar').value = '';
+
+  const cpu = Math.floor(Math.random()*40+5);
+  const mem = Math.floor(Math.random()*30+30);
+  const net = (Math.random()*9+0.5).toFixed(1);
+
+  const cards = LINKS.map(l => `
+    <div class="lnk" onclick="navigateTo('${l.url}')">
+      <span class="lnk-icon">${l.icon}</span>
+      <span>
+        <span>${l.name}</span>
+        <span class="lnk-url">${l.desc}</span>
+      </span>
+    </div>`).join('');
+
+  // Detectar tema y mostrar mensaje apropiado
+  let bootMessage = '';
+  const currentTheme = localStorage.getItem('h4x_theme') || 'hacker';
+  
+  if(currentTheme === 'c64') {
+    bootMessage = `<pre class="boot-line"><span class="inf">
+**** COMMODORE 64 BASIC V2 ****
+64K RAM SYSTEM  38911 BASIC BYTES FREE
+READY.
+</span></pre>`;
+  } else if(currentTheme === 'dos') {
+    bootMessage = `<pre class="boot-line"><span class="inf">
+Microsoft(R) MS-DOS(R) Version 6.22
+(C)Copyright Microsoft Corp 1981-1994.
+
+C:\\>_
+</span></pre>`;
+  } else if(currentTheme === 'amber') {
+    bootMessage = `<pre class="boot-line"><span class="inf">
+VT100 TERMINAL EMULATOR v1.0
+Connected to h4x0r-browser
+Type HELP for commands
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span></pre>`;
+  } else if(currentTheme === 'matrix') {
+    bootMessage = `<pre class="boot-line"><span class="inf">
+Entering The Matrix...
+系統啟動中...
+NEURAL LINK ESTABLISHED
+WELCOME TO h4x0r-browser
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span></pre>`;
+  } else if(currentTheme === 'apple') {
+    bootMessage = `<pre class="boot-line"><span class="inf">
+][ APPLE II EMULATOR
+128K MEMORY AVAILABLE
+AUTOSTART: h4x0r-browser
+OK, READY TO PROCEED
+</span></pre>`;
+  } else if(currentTheme === 'linux') {
+    bootMessage = `<pre class="boot-line"><span class="dim">[ BIOS ] </span><span class="inf">h4x0r-browser v4.0.0 — Linux Kernel 6.7.0-generic</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Gecko engine.................. [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Terminal emulator............. [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">All systems operational....... [ OK ]</span>
+<span class="dim">──────────────────────────────────────────────────</span></pre>`;
+  } else {
+    bootMessage = `<pre class="boot-line"><span class="dim">[ BIOS ] </span><span class="inf">h4x0r-browser v4.0.0 — Linux Kernel 6.7.0-generic</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Gecko engine.................. [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Window API.................... [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Storage system................ [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Terminal emulator............. [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">Dual theme engine............. [ OK ]</span>
+<span class="dim">[ BOOT ] </span><span class="ok">All systems operational....... [ OK ]</span>
+<span class="dim">──────────────────────────────────────────────────</span></pre>`;
+  }
+
+  page.innerHTML = `
+  <div class="home-page">
+    <div class="boot-header">
+${bootMessage}
+    </div>
+
+    <div class="sys-stats">
+      <div class="stat-item">
+        <span class="lbl">CPU </span>
+        <span class="val">${cpu}%</span>
+        <span class="stat-bar"><span class="stat-bar-fill" style="width:${cpu}%"></span></span>
+      </div>
+      <div class="stat-item">
+        <span class="lbl">MEM </span>
+        <span class="val">${mem}%</span>
+        <span class="stat-bar"><span class="stat-bar-fill" style="width:${mem}%"></span></span>
+      </div>
+      <div class="stat-item">
+        <span class="lbl">NET </span>
+        <span class="val">${net} MB/s</span>
+      </div>
+      <div class="stat-item">
+        <span class="lbl">USER </span>
+        <span class="val">root</span>
+      </div>
+      <div class="stat-item">
+        <span class="lbl">UPTIME </span>
+        <span class="val" id="uptime-val">00:00:00</span>
+      </div>
+    </div>
+
+    <div class="terminal-prompt">
+      <span class="tp-user">root</span><span class="tp-sep">@</span><span class="tp-user">h4x0r</span><span class="tp-sep">:</span><span class="tp-path">~</span><span class="tp-sym">$ </span>
+      <input class="tp-input" placeholder="exec url | grep query | curl site..."
+        onkeydown="if(event.key==='Enter'){ document.getElementById('address-bar').value=this.value; navigate(); }">
+    </div>
+
+    <div class="section-header">quick_access</div>
+    <div class="link-grid">${cards}</div>
+  </div>`;
+
+  let secs = 0;
+  const upt = setInterval(() => {
+    if(!document.getElementById('uptime-val')) { clearInterval(upt); return; }
+    secs++;
+    const h = String(Math.floor(secs/3600)).padStart(2,'0');
+    const m = String(Math.floor((secs%3600)/60)).padStart(2,'0');
+    const s = String(secs%60).padStart(2,'0');
+    const el = document.getElementById('uptime-val');
+    if(el) el.textContent = `${h}:${m}:${s}`;
+  }, 1000);
+}
+
+// ─────────────────────────────────────────
+// BOOKMARKS
+// ─────────────────────────────────────────
+function addBookmark() {
+  const tab = tabs.find(t=>t.id===activeId);
+  if(!tab?.url) return;
+  if(bookmarks.some(b=>b.url===tab.url)) { alert('Ya está guardado'); return; }
+  bookmarks.unshift({ url:tab.url, title:tab.title||getDomain(tab.url) });
+  localStorage.setItem('h4x_bm', JSON.stringify(bookmarks));
+  renderBmBar();
+}
+
+function renderBmBar() {
+  const bar = document.getElementById('bm-bar');
+  bar.innerHTML = '';
+  bookmarks.slice(0, 5).forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'bm-btn';
+    btn.textContent = b.title.slice(0, 12);
+    btn.onclick = () => navigateTo(b.url);
+    bar.appendChild(btn);
+  });
+}
+
+function openModal(id) {
+  if(id==='mod-bm')   renderBm();
+  if(id==='mod-hist') renderHist();
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) { 
+  document.getElementById(id).classList.remove('open'); 
+}
+
+function renderBm() {
+  const el = document.getElementById('bm-list');
+  if(!bookmarks.length) { el.innerHTML='<div class="bm-empty">// no bookmarks found</div>'; return; }
+  el.innerHTML = bookmarks.map((b,i) => `
+    <div class="bm-item" onclick="navigateTo('${b.url}');closeModal('mod-bm')">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis">
+        <div style="font-size:12px">${b.title}</div>
+        <div style="font-size:10px;color:var(--text3)">${getDomain(b.url)}</div>
+      </span>
+      <span class="bm-del" onclick="delBm(${i},event)">rm</span>
+    </div>`).join('');
+}
+
+function delBm(i, e) {
+  e.stopPropagation();
+  bookmarks.splice(i,1);
+  localStorage.setItem('h4x_bm', JSON.stringify(bookmarks));
+  renderBm();
+  renderBmBar();
+}
+
+// ─────────────────────────────────────────
+// HISTORY
+// ─────────────────────────────────────────
+function addHist(url) {
+  history_ = history_.filter(h=>h.url!==url);
+  history_.unshift({ url, domain:getDomain(url), ts:new Date().toLocaleString('es-MX') });
+  if(history_.length>100) history_.pop();
+  localStorage.setItem('h4x_hist', JSON.stringify(history_));
+}
+
+function renderHist() {
+  const el = document.getElementById('hist-list');
+  if(!history_.length) { el.innerHTML='<div class="bm-empty">// access.log empty</div>'; return; }
+  el.innerHTML = history_.map(h => `
+    <div class="bm-item" onclick="navigateTo('${h.url}');closeModal('mod-hist')">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis">
+        <div style="font-size:12px">${h.domain}</div>
+        <div style="font-size:10px;color:var(--text3)">${h.ts}</div>
+      </span>
+    </div>`).join('');
+}
+
+// ─────────────────────────────────────────
+// CLOCK
+// ─────────────────────────────────────────
+function tick() {
+  const t = new Date().toLocaleTimeString('es-MX');
+  document.getElementById('sys-time').textContent = t;
+  document.getElementById('sb-clock').textContent = t;
+}
+setInterval(tick, 1000); tick();
+
+// ─────────────────────────────────────────
+// KEYBOARD SHORTCUTS
+// ─────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey || e.metaKey) {
+    if(e.key === 't' || e.key === 'T') { e.preventDefault(); newTab(); }
+    if(e.key === 'w' || e.key === 'W') { e.preventDefault(); if(activeId) closeTab(activeId); }
+    if(e.key === 'l' || e.key === 'L') { e.preventDefault(); document.getElementById('address-bar').focus(); document.getElementById('address-bar').select(); }
+  }
+  if(e.key==='Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+  }
+});
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); });
+});
+
+// INIT
+newTab();
+</script>
+</body>
+</html>
